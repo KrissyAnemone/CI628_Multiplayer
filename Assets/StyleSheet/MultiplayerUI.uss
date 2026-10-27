@@ -1,0 +1,13 @@
+VisualElement {}
+
+Button {
+	width: 250px;
+	background-color: white;
+	color: black;
+	-unity-font-style: bold;
+}
+
+Label {
+	color: black;
+	font-size: 18px;
+}
