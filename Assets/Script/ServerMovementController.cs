@@ -3,8 +3,13 @@ using UnityEngine;
 
 public class ServerMovementController : NetworkBehaviour
 {
-    private Vector2 currentDir;
+    // Movement
+    private Vector2 moveInput;
     private int moveSpeed = 2;
+    
+    // Rotation
+    private Vector2 turnInput;
+    private float turnSpeed = 100f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -16,17 +21,18 @@ public class ServerMovementController : NetworkBehaviour
     {
         if (IsServer)
         {
-            Vector3 dirVector = new Vector3(currentDir.x, 0, currentDir.y);
-            Vector3 movement = dirVector * moveSpeed * Time.deltaTime;
-            transform.position += movement;
-            // Rotate player character
-            if (dirVector != Vector3.zero)
-                transform.rotation = Quaternion.LookRotation(dirVector);
+            // Mouse Movement
+            transform.Rotate(Vector3.up, turnInput.x * turnSpeed * Time.deltaTime);
+
+            // Keyboard Movement
+            Vector3 movement = (transform.forward * moveInput.y) + (transform.right * moveInput.x);
+            transform.position += movement * moveSpeed * Time.deltaTime;
         }
     }
 
-    public void UpdateMovementVector(Vector2 input)
+    public void UpdateMovementVector(Vector2 input, Vector2 turn)
     {
-        currentDir = input;
+        moveInput = input;
+        turnInput = turn;
     }
 }
