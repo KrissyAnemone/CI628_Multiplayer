@@ -1,38 +1,31 @@
+
 using Unity.Netcode;
 using UnityEngine;
 
 public class ServerMovementController : NetworkBehaviour
 {
-    // Movement
     private Vector2 moveInput;
-    private int moveSpeed = 2;
-    
-    // Rotation
-    private Vector2 turnInput;
-    private float turnSpeed = 100f;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public int moveSpeed = 2;
+    public float turnSpeed = 0.1f;
 
     void Update()
     {
-        if (IsServer)
-        {
-            // Mouse Movement
-            transform.Rotate(Vector3.up, turnInput.x * turnSpeed * Time.deltaTime);
+        if (!IsServer) return;
 
-            // Keyboard Movement
-            Vector3 movement = (transform.forward * moveInput.y) + (transform.right * moveInput.x);
-            transform.position += movement * moveSpeed * Time.deltaTime;
-        }
+        Vector3 movement = (transform.forward * moveInput.y) + (transform.right * moveInput.x);
+        transform.position += movement * moveSpeed * Time.deltaTime;
     }
 
-    public void UpdateMovementVector(Vector2 input, Vector2 turn)
+    public void UpdateMovementVector(Vector2 input)
     {
         moveInput = input;
-        turnInput = turn;
+    }
+
+    public void RotatePlayer(float mouseX)
+    {
+        if (!IsServer) return;
+
+        transform.Rotate(Vector3.up, mouseX * turnSpeed);
     }
 }

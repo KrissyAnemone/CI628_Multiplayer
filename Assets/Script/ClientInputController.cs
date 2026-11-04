@@ -1,27 +1,26 @@
+
 using Unity.Netcode;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class ClientInputController : NetworkBehaviour
 {
-    // Move Input
     private InputAction moveAction;
-    private Vector2 previousInput;
+    private InputAction lookAction;
+
     private ServerMovementController movementController;
 
-    // Rotate Input
-    private InputAction lookAction;
-    private Vector2 previousMouseInput;
+    [SerializeField] private Camera myCam;
+    [SerializeField] private AudioListener myAudioListener;
 
-    [SerializeField] Camera myCam;
-    [SerializeField] AudioListener myAudioListener;
+    [SerializeField] private float cameraSensitivity = 0.1f;
+    [SerializeField] private float minCameraAngle = -80f;
+    [SerializeField] private float maxCameraAngle = 80f;
+
+    private float cameraPitch;
 
     private void Awake()
     {
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-
         moveAction = InputSystem.actions.FindAction("Move");
         lookAction = InputSystem.actions.FindAction("Look");
 
@@ -29,47 +28,50 @@ public class ClientInputController : NetworkBehaviour
 
         if (myCam != null)
             myCam.enabled = false;
+
         if (myAudioListener != null)
             myAudioListener.enabled = false;
     }
 
     void Update()
     {
-        // ignore clients that don't use this instance
         if (!IsOwner) return;
 
-        // get the current value of input
         Vector2 input = moveAction.ReadValue<Vector2>();
         Vector2 mouseInput = lookAction.ReadValue<Vector2>();
 
-        // if there has been a change in input
-        if (input != previousInput || mouseInput != previousMouseInput)
-        {
-            // ask server to move
-            SubmitMovementRequestRPC(input, mouseInput);
+        SubmitMovementRequestRPC(input, mouseInput);
 
-            // update previous input
-            previousInput = input;
-            previousMouseInput = mouseInput;
-        }
+        RotateCamera(mouseInput.y);
     }
 
-    // RPC - Code below is executed on the server
+    private void RotateCamera(float mouseY)
+    {
+        cameraPitch -= mouseY * cameraSensitivity;
+
+        cameraPitch = Mathf.Clamp(cameraPitch, minCameraAngle, maxCameraAngle);
+
+        myCam.transform.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
+    }
+
     [Rpc(SendTo.Server)]
     void SubmitMovementRequestRPC(Vector2 input, Vector2 mouseInput)
     {
-        // Requesting movement from server
-        movementController.UpdateMovementVector(input, mouseInput);
+        movementController.UpdateMovementVector(input);
+        movementController.RotatePlayer(mouseInput.x);
     }
 
-    // Execute this function in parent class
     public override void OnNetworkSpawn()
     {
         if (IsOwner)
         {
             myCam.enabled = true;
             myAudioListener.enabled = true;
+
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
         }
+
         base.OnNetworkSpawn();
     }
 }
