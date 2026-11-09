@@ -45,6 +45,8 @@ GameObject:
   - component: {fileID: 734471362464235845}
   - component: {fileID: 6156418902825002951}
   - component: {fileID: 8038713817300087012}
+  - component: {fileID: 1755927982015595498}
+  - component: {fileID: 4372000629474456473}
   m_Layer: 0
   m_Name: playerObj
   m_TagString: Untagged
@@ -175,6 +177,37 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   moveSpeed: 2
   turnSpeed: 0.5
+--- !u!114 &1755927982015595498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1826773178449427077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 140b0a4704bfb7c4ebef8bfe2b2b52d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealthController
+  ShowTopMostFoldoutHeaderGroup: 1
+  maxHealth: 100
+  currentHealth:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 100
+--- !u!114 &4372000629474456473
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1826773178449427077}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6d3145d8dbc5be48ad8278e21975b79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerTeamController
 --- !u!1 &3403437948993372698
 GameObject:
   m_ObjectHideFlags: 0
