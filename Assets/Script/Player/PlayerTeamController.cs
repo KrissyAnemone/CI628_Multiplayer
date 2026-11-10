@@ -10,28 +10,20 @@ public enum TeamType
 
 public class PlayerTeamController : NetworkBehaviour
 {
-    public NetworkVariable<TeamType> playerTeam = new NetworkVariable<TeamType>(
-        TeamType.None,
-        NetworkVariableReadPermission.Everyone,
-        NetworkVariableWritePermission.Server
-    );
+    public NetworkVariable<TeamType> playerTeam = new NetworkVariable<TeamType>(TeamType.None, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
     public override void OnNetworkSpawn()
     {
-        if (IsServer)
-        {
+        if (IsClient)
             TeamManager.Instance.RegisterPlayer(this);
-        }
 
         base.OnNetworkSpawn();
     }
 
     public override void OnNetworkDespawn()
     {
-        if (IsServer && TeamManager.Instance != null)
-        {
+        if (IsClient && TeamManager.Instance != null)
             TeamManager.Instance.UnregisterPlayer(this);
-        }
 
         base.OnNetworkDespawn();
     }

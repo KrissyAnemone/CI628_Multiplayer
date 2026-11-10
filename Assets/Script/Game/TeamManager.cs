@@ -15,31 +15,25 @@ public class TeamManager : NetworkBehaviour
 
     public void RegisterPlayer(PlayerTeamController player)
     {
-        if (!IsServer) return;
+        if (IsOwner) return;
         if (players.Contains(player)) return;
 
         players.Add(player);
 
         if (!HasMonster())
-        {
             player.playerTeam.Value = TeamType.Monster;
-        }
-        else
-        {
-            player.playerTeam.Value = TeamType.Dentist;
-        }
+        //else
+            //player.playerTeam.Value = TeamType.Dentist;
     }
 
     public void UnregisterPlayer(PlayerTeamController player)
     {
-        if (!IsServer) return;
+        if (IsOwner) return;
 
         players.Remove(player);
 
         if (player.playerTeam.Value == TeamType.Monster)
-        {
             PromoteDentist();
-        }
     }
 
     private bool HasMonster()
@@ -47,9 +41,7 @@ public class TeamManager : NetworkBehaviour
         foreach (PlayerTeamController player in players)
         {
             if (player != null && player.playerTeam.Value == TeamType.Monster)
-            {
                 return true;
-            }
         }
 
         return false;
