@@ -1,6 +1,7 @@
 using System;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerHealthController : NetworkBehaviour
 {
@@ -37,6 +38,20 @@ public class PlayerHealthController : NetworkBehaviour
         base.OnNetworkDespawn();
     }
 
+    private void Update()
+    {
+        if (!IsOwner) return;
+
+        if (Keyboard.current.hKey.wasPressedThisFrame)
+            RequestDamageServerRpc(10);
+    }
+
+    [ServerRpc]
+    private void RequestDamageServerRpc(int damage)
+    {
+        TakeDamage(damage);
+    }
+
     public void TakeDamage(int damage)
     {
         if (!IsServer) return;
@@ -48,12 +63,14 @@ public class PlayerHealthController : NetworkBehaviour
             Die();
     }
 
-    public event Action<int, int> HealthChanged;
-
     public void OnHealthValueChanged(int previousValue, int newValue)
     {
+        Debug.Log($"Health changed: {previousValue} -> {newValue} | IsServer: {IsServer} | IsClient: {IsClient}");
+
         HealthChanged?.Invoke(previousValue, newValue);
     }
+
+    public event Action<int, int> HealthChanged;
 
     public void Heal(int amount)
     {
