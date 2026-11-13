@@ -11,20 +11,29 @@ public class ClientHealthController : MonoBehaviour
 
     private void Awake()
     {
-        if (playerHealth == null) return;
-
-        numhealth.text = playerHealth.getMaxHealth.ToString(); 
-        healthSlider.value = playerHealth.getMaxHealth;
+        playerHealth = GetComponentInParent<PlayerHealthController>();
     }
 
-    public void UpdateClientHealthSlider(int newHealth)
+    private void OnEnable()
     {
-        if (newHealth <= 0)
-        {
-            numhealth.text = "0";
-            healthSlider.value = newHealth;
-        }
+        if (playerHealth == null) return;
 
+        playerHealth.HealthChanged += UpdateClientHealthSlider;
+
+        healthSlider.maxValue = playerHealth.getMaxHealth;
+
+        UpdateClientHealthSlider(playerHealth.getCurrentHealth, playerHealth.getCurrentHealth);
+    }
+
+    private void OnDisable()
+    {
+        if (playerHealth == null) return;
+
+        playerHealth.HealthChanged -= UpdateClientHealthSlider;
+    }
+
+    public void UpdateClientHealthSlider(int previousValue, int newHealth)
+    {
         healthSlider.value = newHealth;
         numhealth.text = newHealth.ToString();
     }

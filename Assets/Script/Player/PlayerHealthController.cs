@@ -18,17 +18,16 @@ public class PlayerHealthController : NetworkBehaviour
     {
         base.OnNetworkSpawn();
 
-        // Subscribe health change function to the current health network variable
+        Canvas playerCanvas = GetComponentInChildren<Canvas>(true);
+
+        if (playerCanvas != null)
+            playerCanvas.enabled = IsOwner;
+
         currentHealth.OnValueChanged += OnHealthValueChanged;
 
-        // Server sets the value of current health to maxHealth
         if (IsServer)
-        {
-            // Make currentHealth max value on spawn
             currentHealth.Value = maxHealth;
-        }
 
-        // Trigger the event once to ensure initial values are sent out
         OnHealthValueChanged(getCurrentHealth, currentHealth.Value);
     }
 
@@ -61,16 +60,12 @@ public class PlayerHealthController : NetworkBehaviour
 
         currentHealth.Value = Mathf.Clamp(currentHealth.Value - damage, 0, maxHealth);
 
-        clientHealthController.UpdateClientHealthSlider(currentHealth.Value);
-
         if (currentHealth.Value <= 0)
             Die();
     }
 
     public void OnHealthValueChanged(int previousValue, int newValue)
     {
-        Debug.Log($"Health changed: {previousValue} -> {newValue} | IsServer: {IsServer} | IsClient: {IsClient}");
-
         HealthChanged?.Invoke(previousValue, newValue);
     }
 

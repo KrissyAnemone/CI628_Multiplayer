@@ -117,7 +117,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ClientHealthController
   healthSlider: {fileID: 1258942900029976812}
   numhealth: {fileID: 2600587492653124681}
-  playerHealth: {fileID: 1755927982015595498}
+  playerHealth: {fileID: 0}
 --- !u!1 &216394970896307582
 GameObject:
   m_ObjectHideFlags: 0
