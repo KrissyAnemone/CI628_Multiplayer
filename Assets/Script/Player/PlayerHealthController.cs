@@ -5,6 +5,8 @@ using UnityEngine.InputSystem;
 
 public class PlayerHealthController : NetworkBehaviour
 {
+    public ClientHealthController clientHealthController;
+
     [SerializeField] private int maxHealth = 100;
     public NetworkVariable<int> currentHealth = new NetworkVariable<int>(100, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
@@ -58,6 +60,8 @@ public class PlayerHealthController : NetworkBehaviour
         if (currentHealth.Value <= 0) return;
 
         currentHealth.Value = Mathf.Clamp(currentHealth.Value - damage, 0, maxHealth);
+
+        clientHealthController.UpdateClientHealthSlider(currentHealth.Value);
 
         if (currentHealth.Value <= 0)
             Die();
