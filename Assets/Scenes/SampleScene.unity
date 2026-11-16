@@ -972,7 +972,7 @@ MonoBehaviour:
   NetworkConfig:
     ProtocolVersion: 0
     NetworkTransport: {fileID: 1890014291}
-    PlayerPrefab: {fileID: 1826773178449427077, guid: 8acb0560f8034324a944eedab852ea67, type: 3}
+    PlayerPrefab: {fileID: 1195702893205928248, guid: 71423113f36a2c141bc230e9a93c85c7, type: 3}
     Prefabs:
       NetworkPrefabsLists:
       - {fileID: 11400000, guid: 2f5c4f64c884eb843a1f0b1d91be7df8, type: 2}

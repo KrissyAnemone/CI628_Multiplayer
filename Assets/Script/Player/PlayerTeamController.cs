@@ -14,15 +14,15 @@ public class PlayerTeamController : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        if (IsClient)
-            TeamManager.Instance.RegisterPlayer(this);
-
         base.OnNetworkSpawn();
+
+        if (IsServer && TeamManager.Instance != null)
+            TeamManager.Instance.RegisterPlayer(this);
     }
 
     public override void OnNetworkDespawn()
     {
-        if (IsClient && TeamManager.Instance != null)
+        if (IsServer && TeamManager.Instance != null)
             TeamManager.Instance.UnregisterPlayer(this);
 
         base.OnNetworkDespawn();
