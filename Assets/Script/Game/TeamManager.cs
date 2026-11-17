@@ -1,4 +1,3 @@
-
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
@@ -7,7 +6,13 @@ public class TeamManager : NetworkBehaviour
 {
     public static TeamManager Instance;
 
-    private List<PlayerTeamController> players = new List<PlayerTeamController>();
+    [SerializeField] private NetworkObject monsterPrefab;
+
+    private Dictionary<ulong, PlayerTeamController> players = new Dictionary<ulong, PlayerTeamController>();
+
+    private bool teamsAssigned;
+    private bool monsterSpawned;
+    private ulong monsterClientId;
 
     private void Awake()
     {
@@ -16,53 +21,119 @@ public class TeamManager : NetworkBehaviour
 
     public void RegisterPlayer(PlayerTeamController player)
     {
-        if (!IsServer) return;
-        if (players.Contains(player)) return;
+        if (!IsServer || player == null) return;
 
-        players.Add(player);
-        player.playerTeam.Value = TeamType.Dentist;
+        ulong clientId = player.OwnerClientId;
+
+        if (players.ContainsKey(clientId)) return;
+
+        players.Add(clientId, player);
+
+        if (teamsAssigned)
+            player.playerTeam.Value = TeamType.Dentist;
+
+        Debug.Log("Registered player: " + clientId);
     }
 
     public void UnregisterPlayer(PlayerTeamController player)
     {
-        if (!IsServer) return;
+        if (!IsServer || player == null) return;
 
-        players.Remove(player);
+        ulong clientId = player.OwnerClientId;
+
+        players.Remove(clientId);
+
+        if (teamsAssigned && !monsterSpawned && clientId == monsterClientId)
+            AssignReplacementMonster();
+    }
+
+    public void PlayerReady(PlayerTeamController player)
+    {
+        if (!IsServer || player == null) return;
+
+        if (!players.ContainsKey(player.OwnerClientId))
+            RegisterPlayer(player);
+
+        if (player.isReady.Value) return;
+
+        player.isReady.Value = true;
+
+        if (!teamsAssigned)
+            AssignTeams();
+
+        if (player.playerTeam.Value == TeamType.None)
+            player.playerTeam.Value = TeamType.Dentist;
+
+        Debug.Log("Player " + player.OwnerClientId + " ready. Team: " + player.playerTeam.Value);
 
         if (player.playerTeam.Value == TeamType.Monster)
-            PromoteDentist();
+            SpawnMonster(player);
     }
 
-    public void AssignTeams()
+    private void AssignTeams()
     {
-        if (!IsServer) return;
-        if (players.Count == 0) return;
+        if (!IsServer || players.Count == 0) return;
 
-        foreach (PlayerTeamController player in players)
+        List<PlayerTeamController> availablePlayers = new List<PlayerTeamController>(players.Values);
+
+        int randomIndex = Random.Range(0, availablePlayers.Count);
+
+        PlayerTeamController selectedPlayer = availablePlayers[randomIndex];
+
+        monsterClientId = selectedPlayer.OwnerClientId;
+
+        foreach (PlayerTeamController player in availablePlayers)
         {
-            if (player != null)
-                player.playerTeam.Value = TeamType.Dentist;
+            player.playerTeam.Value = player == selectedPlayer? TeamType.Monster : TeamType.Dentist;
         }
 
-        int randomIndex = Random.Range(0, players.Count);
+        teamsAssigned = true;
 
-        players[randomIndex].playerTeam.Value = TeamType.Monster;
+        Debug.Log("Monster selected: " + monsterClientId);
     }
 
-    private void PromoteDentist()
+    private void AssignReplacementMonster()
     {
-        List<PlayerTeamController> dentists = new List<PlayerTeamController>();
-
-        foreach (PlayerTeamController player in players)
+        if (players.Count == 0)
         {
-            if (player != null && player.playerTeam.Value == TeamType.Dentist)
-                dentists.Add(player);
+            teamsAssigned = false;
+            return;
         }
 
-        if (dentists.Count == 0) return;
+        List<PlayerTeamController> availablePlayers = new List<PlayerTeamController>(players.Values);
 
-        int randomIndex = Random.Range(0, dentists.Count);
+        int randomIndex = Random.Range(0, availablePlayers.Count);
 
-        dentists[randomIndex].playerTeam.Value = TeamType.Monster;
+        PlayerTeamController selectedPlayer = availablePlayers[randomIndex];
+
+        monsterClientId = selectedPlayer.OwnerClientId;
+
+        foreach (PlayerTeamController player in availablePlayers)
+        {
+            player.playerTeam.Value = player == selectedPlayer? TeamType.Monster : TeamType.Dentist;
+        }
+
+        if (selectedPlayer.isReady.Value)
+            SpawnMonster(selectedPlayer);
+    }
+
+    private void SpawnMonster(PlayerTeamController player)
+    {
+        if (!IsServer || monsterSpawned) return;
+        if (monsterPrefab == null) return;
+
+        monsterSpawned = true;
+
+        Vector3 spawnPosition = player.transform.position;
+        Quaternion spawnRotation = player.transform.rotation;
+        ulong clientId = player.OwnerClientId;
+
+        NetworkObject monster = Instantiate(monsterPrefab, spawnPosition, spawnRotation);
+
+        player.NetworkObject.Despawn(true);
+
+        monster.SpawnAsPlayerObject(clientId);
+
+        Debug.Log("Monster spawned for client: " + clientId);
     }
 }

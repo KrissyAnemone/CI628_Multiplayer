@@ -627,6 +627,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TeamManager
   ShowTopMostFoldoutHeaderGroup: 1
+  monsterPrefab: {fileID: 0}
 --- !u!114 &966357606
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -876,6 +877,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TeamManager
   ShowTopMostFoldoutHeaderGroup: 1
+  monsterPrefab: {fileID: 3119843527036748966, guid: 8acb0560f8034324a944eedab852ea67, type: 3}
 --- !u!1 &1585032525
 GameObject:
   m_ObjectHideFlags: 0
