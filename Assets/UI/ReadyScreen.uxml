@@ -1,0 +1,12 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/StyleSheet/ReadyScreenStyle.uss?fileID=7433441132597879392&amp;guid=3ad1b2e5e883815479ac0fe27c1bac7e&amp;type=3#ReadyScreenStyle"/>
+    <ui:VisualElement name="screen" style="flex-grow: 1;">
+        <ui:VisualElement name="panel" style="flex-grow: 1;">
+            <ui:Label text="Lobby" name="status-label"/>
+            <ui:Button text="Host" name="host-button"/>
+            <ui:Button text="Join" name="join-button"/>
+            <ui:Button text="Ready" name="ready-button"/>
+            <ui:Label text="Host or Join game" name="title-label"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

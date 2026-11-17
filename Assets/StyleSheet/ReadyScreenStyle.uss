@@ -1,0 +1,66 @@
+:root {}
+
+#screen {
+flex-grow: 1;
+align-items: center;
+justify-content: center;
+background-color: rgb(30, 34, 42);
+}
+
+#panel {
+width: 360px;
+padding-left: 30px;
+padding-right: 30px;
+padding-top: 30px;
+padding-bottom: 30px;
+background-color: rgb(48, 54, 65);
+border-top-left-radius: 12px;
+border-top-right-radius: 12px;
+border-bottom-left-radius: 12px;
+border-bottom-right-radius: 12px;
+}
+
+#title-label {
+margin-bottom: 20px;
+color: white;
+font-size: 24px;
+-unity-font-style: bold;
+-unity-text-align: middle-center;
+}
+
+Button {
+height: 42px;
+margin-top: 5px;
+margin-bottom: 5px;
+color: white;
+background-color: rgb(55, 115, 200);
+border-top-left-radius: 6px;
+border-top-right-radius: 6px;
+border-bottom-left-radius: 6px;
+border-bottom-right-radius: 6px;
+}
+
+Button:hover {
+background-color: rgb(70, 135, 225);
+}
+
+Button:disabled {
+color: rgb(160, 160, 160);
+background-color: rgb(65, 68, 75);
+}
+
+#ready-button {
+margin-top: 18px;
+background-color: rgb(50, 155, 90);
+}
+
+#ready-button:hover {
+background-color: rgb(60, 180, 105);
+}
+
+#status-label {
+margin-top: 18px;
+color: rgb(220, 220, 220);
+white-space: normal;
+-unity-text-align: middle-center;
+}

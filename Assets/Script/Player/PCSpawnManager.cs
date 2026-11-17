@@ -1,62 +1,41 @@
-using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
-public class PlayerSpawnManager : MonoBehaviour
-{
-    // Assign spawn points in the inspector
-    [SerializeField] private Transform spawnPoints;
 
-    // List to hold available spawn points
-    private List<Transform> availableSpawnPoints = new();
+public class PlayerSpawnManager : NetworkBehaviour
+{
+    [SerializeField] private Transform spawnPoints; // get the spawnpoints parent object
+    private Transform[] availableSpawnPoints; // an array to hold the spawn points
     
     private void Awake()
     {
-        // Add the spawn points to the list
-        foreach (Transform spawnPoint in spawnPoints)
+        availableSpawnPoints = new Transform[spawnPoints.childCount]; // set the array to the correct size
+
+        for (int i = 0; i < availableSpawnPoints.Length; i++)
         {
-            availableSpawnPoints.Add(spawnPoint);
+            availableSpawnPoints[i] = spawnPoints.GetChild(i); // for each spawnpoint in the parent object, add to the array
         }
     }
     
-    private void Start()
+    public override void OnNetworkSpawn()
     {
-        // Accessing the network manager and adding our function as a callback
-        NetworkManager.Singleton.ConnectionApprovalCallback = ApproveConnection;
-    }
+        if (!IsServer) return;
 
-    // Callback function
-    private void ApproveConnection(NetworkManager.ConnectionApprovalRequest request, NetworkManager.ConnectionApprovalResponse response)
-    {
-        // Choose a spawn point
-        Transform spawnPoint = SelectSpawnPoint();
+        int spawnIndex = 0;
 
-        // Approve the client's connection
-        response.Approved = true;
-        
-        // Assign a playerobject
-        response.CreatePlayerObject = true;
-        
-        // Null means use the Default Player Prefab.
-        response.PlayerPrefabHash = null;
-        
-        // Set the spawn position
-        response.Position = spawnPoint.position;
-        response.Rotation = spawnPoint.rotation;
-        
-        // Finish approval process
-        response.Pending = false;
-    }
+        foreach (ulong clientId in NetworkManager.ConnectedClientsIds) // for each connected client, get the player object
+        { 
+            NetworkObject player = NetworkManager.ConnectedClients[clientId].PlayerObject;
 
-    private Transform SelectSpawnPoint()
-    {
-        // Select a random point from the list
-        int index = Random.Range(0, availableSpawnPoints.Count);
-        Transform selectedSpawnPoint = availableSpawnPoints[index];
-        
-        // Prevent duplicates
-        availableSpawnPoints.RemoveAt(index);
-        
-        // Return the transforms
-        return selectedSpawnPoint;
+            if (player != null && spawnIndex < availableSpawnPoints.Length) // if the player exists and a spawn point is available
+            {
+                Transform spawnPoint = availableSpawnPoints[spawnIndex];
+
+                // assign the player's position and rotation to this transform
+                player.transform.SetPositionAndRotation(spawnPoint.position, spawnPoint.rotation);
+                
+                // move to the next spawn point in the list
+                spawnIndex++;
+            }
+        }
     }
 }
