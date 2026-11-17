@@ -1,3 +1,4 @@
+
 using Unity.Netcode;
 using UnityEngine;
 
@@ -15,18 +16,31 @@ public class PlayerTeamController : NetworkBehaviour
     public NetworkVariable<bool> isReady = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
     [SerializeField] private GameObject playerCanvas;
-    [SerializeField] private GameObject readyScreen;
+    [SerializeField] private GameObject loadingScreen;
     [SerializeField] private GameObject classScreen;
     [SerializeField] private Camera playerCamera;
 
     private AudioListener playerAudioListener;
+
+    private void Awake()
+    {
+        if (playerCamera == null)
+            playerCamera = GetComponentInChildren<Camera>(true);
+
+        if (playerCamera != null)
+        {
+            playerAudioListener = playerCamera.GetComponent<AudioListener>();
+
+            if (playerAudioListener != null)
+                playerAudioListener.enabled = false;
+        }
+    }
 
     public override void OnNetworkSpawn()
     {
         base.OnNetworkSpawn();
 
         playerTeam.OnValueChanged += UpdateScreens;
-        isReady.OnValueChanged += OnReadyChanged;
 
         if (playerCamera != null)
             playerAudioListener = playerCamera.GetComponent<AudioListener>();
@@ -42,9 +56,6 @@ public class PlayerTeamController : NetworkBehaviour
             if (playerCamera != null)
                 playerCamera.enabled = false;
 
-            if (playerAudioListener != null)
-                playerAudioListener.enabled = false;
-
             return;
         }
 
@@ -54,16 +65,12 @@ public class PlayerTeamController : NetworkBehaviour
         if (playerCamera != null)
             playerCamera.enabled = true;
 
-        if (playerAudioListener != null)
-            playerAudioListener.enabled = true;
-
         UpdateScreens(playerTeam.Value, playerTeam.Value);
     }
 
     public override void OnNetworkDespawn()
     {
         playerTeam.OnValueChanged -= UpdateScreens;
-        isReady.OnValueChanged -= OnReadyChanged;
 
         if (IsServer && TeamManager.Instance != null)
             TeamManager.Instance.UnregisterPlayer(this);
@@ -71,37 +78,14 @@ public class PlayerTeamController : NetworkBehaviour
         base.OnNetworkDespawn();
     }
 
-    public void ReadyButton()
-    {
-        if (!IsOwner || isReady.Value) return;
-
-        RequestReadyServerRpc();
-    }
-
-    [ServerRpc]
-    private void RequestReadyServerRpc()
-    {
-        if (isReady.Value) return;
-
-        if (TeamManager.Instance != null)
-            TeamManager.Instance.PlayerReady(this);
-    }
-
-    private void OnReadyChanged(bool previousValue, bool newValue)
-    {
-        UpdateScreens(playerTeam.Value, playerTeam.Value);
-    }
-
     private void UpdateScreens(TeamType previousValue, TeamType newValue)
     {
         if (!IsOwner) return;
 
-        if (readyScreen != null)
-            readyScreen.SetActive(!isReady.Value);
+        if (loadingScreen != null)
+            loadingScreen.SetActive(playerTeam.Value == TeamType.None);
 
         if (classScreen != null)
-            classScreen.SetActive(
-                isReady.Value && playerTeam.Value == TeamType.Dentist
-            );
+            classScreen.SetActive(playerTeam.Value == TeamType.Dentist);
     }
 }

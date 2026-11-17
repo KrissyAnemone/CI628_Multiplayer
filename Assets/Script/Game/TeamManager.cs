@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class TeamManager : NetworkBehaviour
 {
@@ -17,6 +18,45 @@ public class TeamManager : NetworkBehaviour
     private void Awake()
     {
         Instance = this;
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        base.OnNetworkSpawn();
+
+        if (!IsServer) return;
+
+        NetworkManager.SceneManager.OnLoadEventCompleted += OnSceneLoadCompleted;
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        if (IsServer && NetworkManager != null && NetworkManager.SceneManager != null)
+            NetworkManager.SceneManager.OnLoadEventCompleted -= OnSceneLoadCompleted;
+
+        if (Instance == this)
+            Instance = null;
+
+        base.OnNetworkDespawn();
+    }
+
+    private void OnSceneLoadCompleted(string sceneName, LoadSceneMode loadSceneMode, List<ulong> clientsCompleted, List<ulong> clientsTimedOut)
+    {
+        if (!IsServer || teamsAssigned) return;
+
+        foreach (ulong clientId in NetworkManager.ConnectedClientsIds)
+        {
+            NetworkObject playerObject = NetworkManager.ConnectedClients[clientId].PlayerObject;
+
+            if (playerObject == null) continue;
+
+            PlayerTeamController player = playerObject.GetComponent<PlayerTeamController>();
+
+            if (player != null)
+                RegisterPlayer(player);
+        }
+
+        AssignTeams();
     }
 
     public void RegisterPlayer(PlayerTeamController player)
@@ -47,32 +87,9 @@ public class TeamManager : NetworkBehaviour
             AssignReplacementMonster();
     }
 
-    public void PlayerReady(PlayerTeamController player)
-    {
-        if (!IsServer || player == null) return;
-
-        if (!players.ContainsKey(player.OwnerClientId))
-            RegisterPlayer(player);
-
-        if (player.isReady.Value) return;
-
-        player.isReady.Value = true;
-
-        if (!teamsAssigned)
-            AssignTeams();
-
-        if (player.playerTeam.Value == TeamType.None)
-            player.playerTeam.Value = TeamType.Dentist;
-
-        Debug.Log("Player " + player.OwnerClientId + " ready. Team: " + player.playerTeam.Value);
-
-        if (player.playerTeam.Value == TeamType.Monster)
-            SpawnMonster(player);
-    }
-
     private void AssignTeams()
     {
-        if (!IsServer || players.Count == 0) return;
+        if (!IsServer || players.Count == 0 || teamsAssigned) return;
 
         List<PlayerTeamController> availablePlayers = new List<PlayerTeamController>(players.Values);
 
@@ -90,6 +107,8 @@ public class TeamManager : NetworkBehaviour
         teamsAssigned = true;
 
         Debug.Log("Monster selected: " + monsterClientId);
+
+        SpawnMonster(selectedPlayer);
     }
 
     private void AssignReplacementMonster()
@@ -113,14 +132,12 @@ public class TeamManager : NetworkBehaviour
             player.playerTeam.Value = player == selectedPlayer? TeamType.Monster : TeamType.Dentist;
         }
 
-        if (selectedPlayer.isReady.Value)
-            SpawnMonster(selectedPlayer);
+        SpawnMonster(selectedPlayer);
     }
 
     private void SpawnMonster(PlayerTeamController player)
     {
-        if (!IsServer || monsterSpawned) return;
-        if (monsterPrefab == null) return;
+        if (!IsServer || monsterSpawned || monsterPrefab == null) return;
 
         monsterSpawned = true;
 
