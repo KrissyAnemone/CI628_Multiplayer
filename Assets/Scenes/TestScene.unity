@@ -598,6 +598,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fc2f01b5fb47c341972fef59067c070, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerSpawnManager
+  ShowTopMostFoldoutHeaderGroup: 1
   spawnPoints: {fileID: 1007699334}
 --- !u!4 &966357604
 Transform:
