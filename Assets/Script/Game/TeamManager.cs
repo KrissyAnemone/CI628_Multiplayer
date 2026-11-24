@@ -153,4 +153,11 @@ public class TeamManager : NetworkBehaviour
 
         Debug.Log("Monster spawned for client: " + clientId);
     }
+
+    public void SpawnDentist(GameObject player)
+    {
+        if (!IsServer) return;
+
+        Debug.Log("Dentist spawned for client: " + player);
+    }
 }
