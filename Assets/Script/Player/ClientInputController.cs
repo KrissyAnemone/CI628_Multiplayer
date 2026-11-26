@@ -1,4 +1,3 @@
-
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -36,6 +35,11 @@ public class ClientInputController : NetworkBehaviour
     void Update()
     {
         if (!IsOwner) return;
+
+        if (moveAction.enabled == false)
+            moveAction.Enable();
+        if (lookAction.enabled == false)
+            lookAction.Enable();
 
         Vector2 input = moveAction.ReadValue<Vector2>();
         Vector2 mouseInput = lookAction.ReadValue<Vector2>();
