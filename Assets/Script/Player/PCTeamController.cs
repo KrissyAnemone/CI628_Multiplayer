@@ -1,4 +1,3 @@
-
 using Unity.Netcode;
 using UnityEngine;
 
@@ -20,7 +19,10 @@ public class PlayerTeamController : NetworkBehaviour
     [SerializeField] private GameObject classScreen;
     [SerializeField] private Camera playerCamera;
 
+    [SerializeField] private GameObject[] prefabClass;
+
     private AudioListener playerAudioListener;
+    private bool dentistSpawned;
 
     private void Awake()
     {
@@ -87,5 +89,44 @@ public class PlayerTeamController : NetworkBehaviour
 
         if (classScreen != null)
             classScreen.SetActive(playerTeam.Value == TeamType.Dentist);
+    }
+
+    public void RequestDentist(int classIndex)
+    {
+        if (!IsOwner) return;
+
+        RequestDentistRpc(classIndex);
+    }
+
+    [Rpc(SendTo.Server)]
+    private void RequestDentistRpc(int classIndex, RpcParams rpcParams = default)
+    {
+        ulong clientId = rpcParams.Receive.SenderClientId;
+
+        if (clientId != OwnerClientId) return;
+        if (!IsServer || dentistSpawned) return;
+        if (playerTeam.Value != TeamType.Dentist) return;
+
+        if (prefabClass == null || classIndex < 0 || classIndex >= prefabClass.Length) return;
+        if (prefabClass[classIndex] == null) return;
+
+        NetworkObject dentist = prefabClass[classIndex].GetComponent<NetworkObject>();
+
+        if (dentist == null) return;
+
+        dentistSpawned = true;
+
+        Vector3 spawnPosition = transform.position;
+        Quaternion spawnRotation = transform.rotation;
+
+        NetworkObject newDentist = Instantiate(prefabClass[classIndex]).GetComponent<NetworkObject>();
+
+        transform.GetComponent<NetworkObject>().Despawn(true);
+
+        newDentist.transform.SetPositionAndRotation(spawnPosition, spawnRotation);
+
+        newDentist.SpawnAsPlayerObject(clientId);
+
+        Debug.Log("Dentist class " + classIndex + " spawned for client: " + clientId);
     }
 }

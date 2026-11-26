@@ -257,7 +257,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 8889804966612943753}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2274580970090795239}
+        m_TargetAssemblyTypeName: ClassScreenUI, Assembly-CSharp
+        m_MethodName: FourClass
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &3636957293058038292
 GameObject:
   m_ObjectHideFlags: 0
@@ -378,7 +390,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 3646081185691588667}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2274580970090795239}
+        m_TargetAssemblyTypeName: ClassScreenUI, Assembly-CSharp
+        m_MethodName: TwoClass
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &3790330729317092311
 GameObject:
   m_ObjectHideFlags: 0
@@ -388,6 +412,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4567488245693020350}
+  - component: {fileID: 443285726339143486}
   - component: {fileID: 2274580970090795239}
   m_Layer: 0
   m_Name: ClassScreen
@@ -420,6 +445,33 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &443285726339143486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3790330729317092311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
+  GlobalObjectIdHash: 3892189995
+  InScenePlacedSourceGlobalObjectIdHash: 0
+  m_InScenePlacedDisabledByDefault: 0
+  DeferredDespawnTick: 0
+  Ownership: 1
+  AlwaysReplicateAsRoot: 0
+  SynchronizeTransform: 1
+  m_InScenePlaced: 0
+  ActiveSceneSynchronization: 0
+  SceneMigrationSynchronization: 1
+  SpawnWithObservers: 1
+  DontDestroyWithOwner: 0
+  AutoObjectParentSync: 1
+  SyncOwnerTransformWhenParented: 1
+  AllowOwnerToParent: 0
 --- !u!114 &2274580970090795239
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -432,6 +484,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e8164b8cf820554081d108662508d77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ClassScreenUI
+  ShowTopMostFoldoutHeaderGroup: 1
+  prefabClass:
+  - {fileID: 3172955609427522113, guid: 8ea782a03c87e92419e36065fd1db57c, type: 3}
+  - {fileID: 5915958220300449782, guid: 3a7fa1816dbf48048a0c9c4eaa16e1e7, type: 3}
+  - {fileID: 5380704920533991107, guid: 5fe900c69c4859c4c8be1eb44e9fc1ec, type: 3}
+  - {fileID: 7307218424052705823, guid: 3363d0977dec60d498bba28c49262395, type: 3}
   teamManager: {fileID: 0}
 --- !u!1 &4577760397800778044
 GameObject:
@@ -827,7 +885,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5189166171908354521}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2274580970090795239}
+        m_TargetAssemblyTypeName: ClassScreenUI, Assembly-CSharp
+        m_MethodName: OneClass
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &6527209291931547221
 GameObject:
   m_ObjectHideFlags: 0
@@ -948,7 +1018,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1686716151883637787}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2274580970090795239}
+        m_TargetAssemblyTypeName: ClassScreenUI, Assembly-CSharp
+        m_MethodName: ThreeClass
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &8365704867947704376
 GameObject:
   m_ObjectHideFlags: 0
