@@ -1,0 +1,25 @@
+#username-row {
+width: 100%;
+flex-direction: column;
+margin-top: 18px;
+}
+
+#username-input {
+width: 100%;
+height: 42px;
+flex-grow: 0;
+flex-shrink: 0;
+margin: 0 0 5px 0;
+padding: 0 5px 0 5px;
+}
+
+#username-input > .unity-base-field__label {
+display: none;
+}
+
+#username-input .unity-base-text-field__input {
+height: 100%;
+color: white;
+background-color: rgb(38, 43, 52);
+border-radius: 6px;
+}

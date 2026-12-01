@@ -4,12 +4,18 @@ using UnityEngine.UIElements;
 
 public class ReadyScreenUI : MonoBehaviour
 {
+    // Ready Screen
     [SerializeField] private UIDocument uiDocument;
     private Button hostButton;
     private Button joinButton;
     private Button readyButton;
     private Label statusLabel;
     private bool isReady;
+
+    // Username
+    private TextField usernameInput;
+    private Button setUsername;
+    private VisualElement usernameRow;
     
     private void OnEnable()
     {
@@ -24,6 +30,24 @@ public class ReadyScreenUI : MonoBehaviour
         hostButton.clicked += StartHost;
         joinButton.clicked += StartClient;
         readyButton.clicked += SetReady;
+
+        // Assign username variables
+        usernameInput = root.Q<TextField>("username-input");
+        setUsername = root.Q<Button>("set-username");
+        usernameRow = root.Q<VisualElement>("username-row");
+
+        // Max length
+        usernameInput.maxLength = 16;
+
+        // Bind function to button
+        setUsername.clicked += SetUsername;
+
+        usernameRow.style.display = DisplayStyle.None;
+    }
+
+    private void Start()
+    {
+        NetworkManager.Singleton.OnClientConnectedCallback += ClientConnected;
     }
 
     private void Update()
@@ -54,15 +78,35 @@ public class ReadyScreenUI : MonoBehaviour
     {
         NetworkObject player = NetworkManager.Singleton.LocalClient.PlayerObject;
         PCReady PCReady = player.GetComponent<PCReady>();
-        PCReady.Ready(); // call the Ready function in the PlayerReady script
-        isReady = true; // Set a local version of Ready
-        statusLabel.text = "Ready - waiting for other players"; // Update the label
+
+        // Call the Ready function in the PlayerReady script
+        PCReady.Ready();
+        isReady = true;
+        statusLabel.text = "Ready - waiting for other players";
     }
 
-    private void OnDisable() // remove all bindings
+    private void ClientConnected(ulong clientId)
+    {
+        if (clientId == NetworkManager.Singleton.LocalClientId)
+            usernameRow.style.display = DisplayStyle.Flex;
+    }
+
+    private void SetUsername()
+    {
+        NetworkManager networkManager = NetworkManager.Singleton;
+
+        PCReady pcReady = networkManager.LocalClient.PlayerObject.GetComponent<PCReady>();
+
+        pcReady.SetUsername(usernameInput.value);
+        setUsername.text = "Name Set";
+    }
+
+    private void OnDisable()
     {
         hostButton.clicked -= StartHost;
         joinButton.clicked -= StartClient;
         readyButton.clicked -= SetReady;
+        setUsername.clicked -= SetUsername;
+        NetworkManager.Singleton.OnClientConnectedCallback -= ClientConnected;
     }
 }

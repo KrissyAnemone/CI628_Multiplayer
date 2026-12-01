@@ -1,0 +1,52 @@
+:root {}
+#chat-screen {
+position: absolute;
+left: 0;
+right: 0;
+top: 0;
+bottom: 0;
+}
+
+#chat-panel {
+position: absolute;
+left: 20px;
+bottom: 20px;
+width: 320px;
+padding: 10px;
+background-color: rgba(30, 34, 42, 0.9);
+border-radius: 6px;
+}
+
+#chat-output {
+height: 140px;
+margin-bottom: 5px;
+color: white;
+white-space: normal;
+}
+
+#chat-input-row {
+flex-direction: row;
+}
+
+#chat-input {
+flex-grow: 1;
+height: 42px;
+margin-right: 5px;
+}
+
+#chat-input > .unity-base-field__label {
+display: none;
+}
+
+#chat-input .unity-base-text-field__input {
+height: 100%;
+color: white;
+background-color: rgb(38, 43, 52);
+border-radius: 6px;
+}
+
+#chat-send-message {
+width: 70px;
+height: 42px;
+margin: 0;
+}
