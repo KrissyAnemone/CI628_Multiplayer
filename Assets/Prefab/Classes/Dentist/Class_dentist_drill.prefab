@@ -122,9 +122,11 @@ GameObject:
   - component: {fileID: 1652496426459027155}
   - component: {fileID: 8567181905500617051}
   - component: {fileID: 6925460855215027796}
+  - component: {fileID: 2725783128672260334}
   - component: {fileID: 8715677107320899582}
   - component: {fileID: 1043562835614630143}
   - component: {fileID: 7299685845345802575}
+  - component: {fileID: 7548360044157713998}
   m_Layer: 0
   m_Name: Class_dentist_drill
   m_TagString: Untagged
@@ -162,7 +164,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 56626100
+  GlobalObjectIdHash: 3164514724
   InScenePlacedSourceGlobalObjectIdHash: 0
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
@@ -223,6 +225,24 @@ MonoBehaviour:
   SwitchTransformSpaceWhenParented: 0
   Interpolate: 1
   SlerpPosition: 0
+--- !u!114 &2725783128672260334
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3172955609427522113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba906291c75edd945979b1ec5bb85ce7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CombatTeamController
+  ShowTopMostFoldoutHeaderGroup: 1
+  playerTeam:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
 --- !u!114 &8715677107320899582
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -276,6 +296,23 @@ MonoBehaviour:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 100
+--- !u!114 &7548360044157713998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3172955609427522113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0718577a5eb6ef46bb6e285549a9ba7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DrillAttack
+  ShowTopMostFoldoutHeaderGroup: 1
+  playerCamera: {fileID: 7681759190547615543}
+  attackRange: 2
+  damage: 2
+  damageInterval: 0.2
 --- !u!1 &3180755981730814808
 GameObject:
   m_ObjectHideFlags: 0

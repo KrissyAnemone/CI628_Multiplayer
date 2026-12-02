@@ -373,6 +373,7 @@ GameObject:
   - component: {fileID: 5749123855583586127}
   - component: {fileID: 8224199428999927519}
   - component: {fileID: 5415811342371669391}
+  - component: {fileID: 5499335371828290090}
   - component: {fileID: 2054894947239093871}
   - component: {fileID: 2499801654633692313}
   - component: {fileID: 4824892620055996772}
@@ -474,6 +475,24 @@ MonoBehaviour:
   SwitchTransformSpaceWhenParented: 0
   Interpolate: 1
   SlerpPosition: 0
+--- !u!114 &5499335371828290090
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3221530465868378373}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba906291c75edd945979b1ec5bb85ce7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CombatTeamController
+  ShowTopMostFoldoutHeaderGroup: 1
+  playerTeam:
+    UpdateTraits:
+      MinSecondsBetweenUpdates: 0
+      MaxSecondsBetweenUpdates: 0
+    m_InternalValue: 0
 --- !u!114 &2054894947239093871
 MonoBehaviour:
   m_ObjectHideFlags: 0

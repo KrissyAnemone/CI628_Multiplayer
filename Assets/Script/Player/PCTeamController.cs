@@ -103,25 +103,32 @@ public class PlayerTeamController : NetworkBehaviour
     {
         ulong clientId = rpcParams.Receive.SenderClientId;
 
-        if (clientId != OwnerClientId) return;
-        if (!IsServer || dentistSpawned) return;
-        if (playerTeam.Value != TeamType.Dentist) return;
-
-        if (prefabClass == null || classIndex < 0 || classIndex >= prefabClass.Length) return;
-        if (prefabClass[classIndex] == null) return;
-
-        NetworkObject dentist = prefabClass[classIndex].GetComponent<NetworkObject>();
-
-        if (dentist == null) return;
-
-        dentistSpawned = true;
-
         Vector3 spawnPosition = transform.position;
         Quaternion spawnRotation = transform.rotation;
 
-        NetworkObject newDentist = Instantiate(prefabClass[classIndex]).GetComponent<NetworkObject>();
+        GameObject dentistInstance = Instantiate(prefabClass[classIndex]);
 
-        transform.GetComponent<NetworkObject>().Despawn(true);
+        NetworkObject newDentist = dentistInstance.GetComponent<NetworkObject>();
+
+        if (newDentist == null)
+        {
+            Destroy(dentistInstance);
+            return;
+        }
+
+        CombatTeamController combatTeam = newDentist.GetComponent<CombatTeamController>();
+
+        if (combatTeam == null)
+        {
+            Destroy(dentistInstance);
+            return;
+        }
+
+        combatTeam.playerTeam.Value = TeamType.Dentist;
+
+        dentistSpawned = true;
+
+        GetComponent<NetworkObject>().Despawn(true);
 
         newDentist.transform.SetPositionAndRotation(spawnPosition, spawnRotation);
 

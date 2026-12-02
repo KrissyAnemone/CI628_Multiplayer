@@ -139,13 +139,23 @@ public class TeamManager : NetworkBehaviour
     {
         if (!IsServer || monsterSpawned || monsterPrefab == null) return;
 
-        monsterSpawned = true;
-
         Vector3 spawnPosition = player.transform.position;
         Quaternion spawnRotation = player.transform.rotation;
         ulong clientId = player.OwnerClientId;
 
         NetworkObject monster = Instantiate(monsterPrefab, spawnPosition, spawnRotation);
+
+        CombatTeamController combatTeam = monster.GetComponent<CombatTeamController>();
+
+        if (combatTeam == null)
+        {
+            Destroy(monster.gameObject);
+            return;
+        }
+
+        combatTeam.playerTeam.Value = TeamType.Monster;
+
+        monsterSpawned = true;
 
         player.NetworkObject.Despawn(true);
 
@@ -153,6 +163,7 @@ public class TeamManager : NetworkBehaviour
 
         Debug.Log("Monster spawned for client: " + clientId);
     }
+
 
     public void SpawnDentist(GameObject player)
     {
