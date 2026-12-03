@@ -22,7 +22,6 @@ public class PlayerTeamController : NetworkBehaviour
     [SerializeField] private GameObject[] prefabClass;
 
     private AudioListener playerAudioListener;
-    private bool dentistSpawned;
 
     private void Awake()
     {
@@ -125,8 +124,6 @@ public class PlayerTeamController : NetworkBehaviour
         }
 
         combatTeam.playerTeam.Value = TeamType.Dentist;
-
-        dentistSpawned = true;
 
         GetComponent<NetworkObject>().Despawn(true);
 

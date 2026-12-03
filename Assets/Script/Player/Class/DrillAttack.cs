@@ -15,7 +15,6 @@ public class DrillAttack : NetworkBehaviour
     {
         if (!IsOwner) return;
         if (Mouse.current == null) return;
-        if (ChatManager.isChatOpen) return;
 
         if (Mouse.current.rightButton.isPressed && Time.time >= nextAttackTime)
         {
