@@ -19,6 +19,12 @@ public class ChatManager : NetworkBehaviour
     // FIFO collection of string elements
     private readonly Queue<string> messages = new();
 
+    // Controlling Chat
+    private VisualElement chatContainer;
+    private VisualElement chatBlocker;
+
+    public static bool isChatOpen { get; private set; }
+
     private void Awake()
     {
         Instance = this;
@@ -52,23 +58,70 @@ public class ChatManager : NetworkBehaviour
             VisualElement root = uiDocument.rootVisualElement;
 
             // try to access the chat elements
+            chatContainer = root.Q<VisualElement>("chat-screen");
             messageInput = root.Q<TextField>("chat-input");
             sendButton = root.Q<Button>("chat-send-message");
             chatOutput = root.Q<Label>("chat-output");
 
             // if these are not null, we've found the correct document
-            if (messageInput != null && sendButton != null && chatOutput != null)
+            if (chatContainer == null || messageInput == null || sendButton == null || chatOutput == null) continue;
+
+            messageInput.maxLength = maximumMessageLength;
+            sendButton.clicked += SendMessage;
+
+            chatBlocker = new VisualElement();
+            chatBlocker.style.position = Position.Absolute;
+            chatBlocker.style.left = 0;
+            chatBlocker.style.right = 0;
+            chatBlocker.style.top = 0;
+            chatBlocker.style.bottom = 0;
+            chatBlocker.style.backgroundColor = new Color(0, 0, 0, 0);
+            chatBlocker.pickingMode = PickingMode.Position;
+
+            chatBlocker.RegisterCallback<PointerDownEvent>(evnt =>
             {
-                messageInput.maxLength = maximumMessageLength;
-                sendButton.clicked += SendMessage;
-                UpdateChatOutput();
-                return;
-            }
+                PCChatController.Instance?.CloseChat();
+                evnt.StopPropagation();
+            });
+
+            root.Add(chatBlocker);
+            chatContainer.BringToFront();
+
+            UpdateChatOutput();
+            SetChatOpen(false);
+
+            return;
         }
     }
+
+    public void SetChatOpen(bool open)
+    {
+        isChatOpen = open;
+
+        if (chatContainer != null)
+            chatContainer.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
+
+        if (chatBlocker != null)
+            chatBlocker.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
+
+        if (open && messageInput != null)
+            messageInput.Focus();
+    }
+
+    public void FocusChatInput()
+    {
+        if (messageInput != null)
+            messageInput.Focus();
+    }
+
+    public void SubmitMessage()
+    {
+        SendMessage();
+    }
+
     private void SendMessage()
     {
-        if (!IsSpawned || string.IsNullOrWhiteSpace(messageInput.value)) return;
+        if (!IsSpawned || messageInput == null || string.IsNullOrWhiteSpace(messageInput.value)) return;
 
         SendMessageRpc(messageInput.value.Trim());
 

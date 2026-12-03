@@ -15,15 +15,13 @@ public class DrillAttack : NetworkBehaviour
     {
         if (!IsOwner) return;
         if (Mouse.current == null) return;
+        if (ChatManager.isChatOpen) return;
 
         if (Mouse.current.rightButton.isPressed && Time.time >= nextAttackTime)
         {
             nextAttackTime = Time.time + damageInterval;
 
-            TryAttackServerRpc(
-                playerCamera.transform.position,
-                playerCamera.transform.forward
-            );
+            TryAttackServerRpc(playerCamera.transform.position, playerCamera.transform.forward);
         }
     }
 

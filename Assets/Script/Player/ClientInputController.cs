@@ -35,6 +35,7 @@ public class ClientInputController : NetworkBehaviour
     void Update()
     {
         if (!IsOwner) return;
+        if (ChatManager.isChatOpen) return;
 
         if (moveAction.enabled == false)
             moveAction.Enable();
