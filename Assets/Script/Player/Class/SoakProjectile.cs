@@ -4,9 +4,9 @@ using UnityEngine;
 
 public class SoakProjectile : NetworkBehaviour
 {
-    [SerializeField] private int damage = 2;
-    [SerializeField] private float gravity = 9.81f;
-    [SerializeField] private float floorForgiveness = 0.3f;
+    [SerializeField] private int damage = 10;
+    [SerializeField] private float gravity = 9.5f;
+    [SerializeField] private float floorForgiveness = 0.15f;
     [SerializeField] private float lifetime = 5f;
 
     private Vector3 velocity;

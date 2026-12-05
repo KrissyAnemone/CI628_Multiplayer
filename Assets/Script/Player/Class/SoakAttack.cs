@@ -7,7 +7,7 @@ public class SoakAttack : NetworkBehaviour
     [SerializeField] private Camera playerCamera;
     [SerializeField] private GameObject projectilePrefab;
     [SerializeField] private Transform firePoint;
-    [SerializeField] private float fireInterval = 0.5f;
+    [SerializeField] private float fireInterval = 0.25f;
     [SerializeField] private float projectileSpeed = 12f;
 
     private float nextFireTime;

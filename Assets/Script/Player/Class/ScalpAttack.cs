@@ -55,15 +55,4 @@ public class ScalpAttack : NetworkBehaviour
             targetHealth.TakeDamage(damage);
         }
     }
-
-    private void OnDrawGizmosSelected()
-    {
-        if (playerCamera == null) return;
-
-        Gizmos.color = Color.red;
-
-        Vector3 attackPosition = playerCamera.transform.position + playerCamera.transform.forward * attackRange;
-
-        Gizmos.DrawWireSphere(attackPosition, attackRadius);
-    }
 }

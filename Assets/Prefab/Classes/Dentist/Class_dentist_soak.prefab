@@ -875,8 +875,8 @@ MonoBehaviour:
   playerCamera: {fileID: 1555315248984627139}
   projectilePrefab: {fileID: 4594167648343630362, guid: b9856e2e8582270419cc5499c1d49487, type: 3}
   firePoint: {fileID: 943989368550297709}
-  fireInterval: 0.25
-  projectileSpeed: 12
+  fireInterval: 0.75
+  projectileSpeed: 15
 --- !u!1 &5692841102918945880
 GameObject:
   m_ObjectHideFlags: 0
