@@ -36,6 +36,37 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1763878672972167489
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 943989368550297709}
+  m_Layer: 0
+  m_Name: FirePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &943989368550297709
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763878672972167489}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.25, z: 0.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 393103101343706305}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1796228024735263915
 GameObject:
   m_ObjectHideFlags: 0
@@ -635,7 +666,7 @@ Transform:
   m_GameObject: {fileID: 4664934035836575747}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.5, z: 0}
+  m_LocalPosition: {x: 0, y: 0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -657,6 +688,7 @@ GameObject:
   - component: {fileID: 3130237977348486034}
   - component: {fileID: 4688070417513428608}
   - component: {fileID: 3559017007585147646}
+  - component: {fileID: 1500464583318512954}
   m_Layer: 0
   m_Name: Class_dentist_soak
   m_TagString: Untagged
@@ -679,6 +711,7 @@ Transform:
   m_Children:
   - {fileID: 7915371097930483358}
   - {fileID: 2511767046099980736}
+  - {fileID: 943989368550297709}
   - {fileID: 3305457386150769608}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -826,6 +859,24 @@ MonoBehaviour:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 100
+--- !u!114 &1500464583318512954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5380704920533991107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55a5759468581aa4b84e8508f25ecbb5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SoakAttack
+  ShowTopMostFoldoutHeaderGroup: 1
+  playerCamera: {fileID: 1555315248984627139}
+  projectilePrefab: {fileID: 4594167648343630362, guid: b9856e2e8582270419cc5499c1d49487, type: 3}
+  firePoint: {fileID: 943989368550297709}
+  fireInterval: 0.25
+  projectileSpeed: 12
 --- !u!1 &5692841102918945880
 GameObject:
   m_ObjectHideFlags: 0
