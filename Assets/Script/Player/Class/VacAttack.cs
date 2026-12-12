@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 public class VacAttack : NetworkBehaviour
 {
-    [SerializeField] private Camera playerCamera;
+    [SerializeField] private Camera pcCam;
     [SerializeField] private float attackRange = 5f;
     [SerializeField] private float coneAngle = 30f;
     [SerializeField] private int damage = 1;
@@ -21,7 +21,7 @@ public class VacAttack : NetworkBehaviour
         {
             nextAttackTime = Time.time + damageInterval;
 
-            FireServerRpc(playerCamera.transform.position, playerCamera.transform.forward);
+            FireServerRpc(pcCam.transform.position, pcCam.transform.forward);
         }
     }
 

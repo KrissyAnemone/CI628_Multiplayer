@@ -378,6 +378,8 @@ GameObject:
   - component: {fileID: 2499801654633692313}
   - component: {fileID: 4824892620055996772}
   - component: {fileID: 901510152615358856}
+  - component: {fileID: 8112173166368550437}
+  - component: {fileID: 3064674429400197146}
   m_Layer: 0
   m_Name: Class_monster
   m_TagString: Untagged
@@ -398,6 +400,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 4358542776331044210}
   - {fileID: 7485613260031101997}
   - {fileID: 5835050837728405854}
   - {fileID: 7285497700471880824}
@@ -574,6 +577,42 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &8112173166368550437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3221530465868378373}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0f5e4a00e9600e1478f83a5ec7d904b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ScalpAttack
+  ShowTopMostFoldoutHeaderGroup: 1
+  pcCam: {fileID: 390649243802331858}
+  attackRange: 2
+  attackRadius: 0.8
+  damage: 50
+  attackInterval: 2
+--- !u!114 &3064674429400197146
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3221530465868378373}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbcd5e41f3a85ed45ad4244c620b4bd2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FireballAttack
+  ShowTopMostFoldoutHeaderGroup: 1
+  pcCam: {fileID: 390649243802331858}
+  projectilePrefab: {fileID: 8697182226171719259, guid: 82d3e84fcfff1ed4598c33eed4114116, type: 3}
+  firePoint: {fileID: 4358542776331044210}
+  fireInterval: 5
+  projectileSpeed: 12
 --- !u!1 &3482606877803702583
 GameObject:
   m_ObjectHideFlags: 0
@@ -604,6 +643,37 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4241710484737401962}
+  m_Father: {fileID: 5749123855583586127}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3841683668122387062
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4358542776331044210}
+  m_Layer: 0
+  m_Name: FirePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4358542776331044210
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3841683668122387062}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.25, z: 0.5}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
   m_Father: {fileID: 5749123855583586127}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5720968975371345847

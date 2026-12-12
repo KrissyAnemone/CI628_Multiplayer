@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 public class SoakAttack : NetworkBehaviour
 {
-    [SerializeField] private Camera playerCamera;
+    [SerializeField] private Camera pcCam;
     [SerializeField] private GameObject projectilePrefab;
     [SerializeField] private Transform firePoint;
     [SerializeField] private float fireInterval = 0.25f;
@@ -21,7 +21,7 @@ public class SoakAttack : NetworkBehaviour
         {
             nextFireTime = Time.time + fireInterval;
 
-            FireServerRpc(firePoint.position, playerCamera.transform.forward);
+            FireServerRpc(firePoint.position, pcCam.transform.forward);
         }
     }
 

@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 public class DrillAttack : NetworkBehaviour
 {
-    [SerializeField] private Camera playerCamera;
+    [SerializeField] private Camera pcCam;
     [SerializeField] private float attackRange = 2f;
     [SerializeField] private int damage = 2;
     [SerializeField] private float damageInterval = 0.2f;
@@ -20,7 +20,7 @@ public class DrillAttack : NetworkBehaviour
         {
             nextAttackTime = Time.time + damageInterval;
 
-            TryAttackServerRpc(playerCamera.transform.position, playerCamera.transform.forward);
+            TryAttackServerRpc(pcCam.transform.position, pcCam.transform.forward);
         }
     }
 

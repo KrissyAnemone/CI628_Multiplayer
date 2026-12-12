@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 
 public class ScalpAttack : NetworkBehaviour
 {
-    [SerializeField] private Camera playerCamera;
+    [SerializeField] private Camera pcCam;
     [SerializeField] private float attackRange = 2f;
     [SerializeField] private float attackRadius = 0.8f;
     [SerializeField] private int damage = 15;
@@ -22,7 +22,7 @@ public class ScalpAttack : NetworkBehaviour
         {
             nextAttackTime = Time.time + attackInterval;
 
-            TryAttackServerRpc(playerCamera.transform.position, playerCamera.transform.forward);
+            TryAttackServerRpc(pcCam.transform.position, pcCam.transform.forward);
         }
     }
 

@@ -483,6 +483,7 @@ GameObject:
   - component: {fileID: 3098548845066087410}
   - component: {fileID: 3734143890164994757}
   - component: {fileID: 7685058772288151638}
+  - component: {fileID: 1044234640340520412}
   m_Layer: 0
   m_Name: Class_dentist_scalp
   m_TagString: Untagged
@@ -632,6 +633,8 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   moveSpeed: 2
   turnSpeed: 0.1
+  jumpHeight: 1
+  gravity: -20
 --- !u!114 &3734143890164994757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -665,11 +668,36 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScalpAttack
   ShowTopMostFoldoutHeaderGroup: 1
-  playerCamera: {fileID: 400784752121056742}
+  pcCam: {fileID: 400784752121056742}
   attackRange: 2
   attackRadius: 0.8
   damage: 15
   attackInterval: 1
+--- !u!143 &1044234640340520412
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5915958220300449782}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 2
+  m_Radius: 0.5
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &7306655962441436160
 GameObject:
   m_ObjectHideFlags: 0
