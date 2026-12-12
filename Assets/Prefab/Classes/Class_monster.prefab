@@ -377,6 +377,7 @@ GameObject:
   - component: {fileID: 2054894947239093871}
   - component: {fileID: 2499801654633692313}
   - component: {fileID: 4824892620055996772}
+  - component: {fileID: 901510152615358856}
   m_Layer: 0
   m_Name: Class_monster
   m_TagString: Untagged
@@ -526,6 +527,8 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   moveSpeed: 2
   turnSpeed: 0.1
+  jumpHeight: 2
+  gravity: -20
 --- !u!114 &4824892620055996772
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -546,6 +549,31 @@ MonoBehaviour:
       MinSecondsBetweenUpdates: 0
       MaxSecondsBetweenUpdates: 0
     m_InternalValue: 100
+--- !u!143 &901510152615358856
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3221530465868378373}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 2
+  m_Radius: 0.5
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &3482606877803702583
 GameObject:
   m_ObjectHideFlags: 0
@@ -571,7 +599,7 @@ Transform:
   m_GameObject: {fileID: 3482606877803702583}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.5, z: 0}
+  m_LocalPosition: {x: 0, y: 0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

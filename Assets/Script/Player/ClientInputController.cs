@@ -6,6 +6,7 @@ public class ClientInputController : NetworkBehaviour
 {
     private InputAction moveAction;
     private InputAction lookAction;
+    private InputAction jumpAction;
 
     private ServerMovementController movementController;
 
@@ -22,6 +23,7 @@ public class ClientInputController : NetworkBehaviour
     {
         moveAction = InputSystem.actions.FindAction("Move");
         lookAction = InputSystem.actions.FindAction("Look");
+        jumpAction = InputSystem.actions.FindAction("Jump");
 
         movementController = GetComponent<ServerMovementController>();
 
@@ -36,15 +38,21 @@ public class ClientInputController : NetworkBehaviour
     {
         if (!IsOwner) return;
 
-        if (moveAction.enabled == false)
+        if (!moveAction.enabled)
             moveAction.Enable();
-        if (lookAction.enabled == false)
+
+        if (!lookAction.enabled)
             lookAction.Enable();
+
+        if (!jumpAction.enabled)
+            jumpAction.Enable();
 
         Vector2 input = moveAction.ReadValue<Vector2>();
         Vector2 mouseInput = lookAction.ReadValue<Vector2>();
 
-        SubmitMovementRequestRPC(input, mouseInput);
+        bool jumpPressed = jumpAction.WasPressedThisFrame();
+
+        SubmitMovementRequestRPC(input, mouseInput, jumpPressed);
 
         RotateCamera(mouseInput.y);
     }
@@ -52,17 +60,19 @@ public class ClientInputController : NetworkBehaviour
     private void RotateCamera(float mouseY)
     {
         cameraPitch -= mouseY * cameraSensitivity;
-
         cameraPitch = Mathf.Clamp(cameraPitch, minCameraAngle, maxCameraAngle);
 
         myCam.transform.localRotation = Quaternion.Euler(cameraPitch, 0f, 0f);
     }
 
     [Rpc(SendTo.Server)]
-    void SubmitMovementRequestRPC(Vector2 input, Vector2 mouseInput)
+    void SubmitMovementRequestRPC(Vector2 input, Vector2 mouseInput, bool jumpPressed)
     {
         movementController.UpdateMovementVector(input);
         movementController.RotatePlayer(mouseInput.x);
+
+        if (jumpPressed)
+            movementController.Jump();
     }
 
     public override void OnNetworkSpawn()
