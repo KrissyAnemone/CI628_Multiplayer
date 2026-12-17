@@ -28,7 +28,7 @@ public class PlayerHealthController : NetworkBehaviour
         if (IsServer)
             currentHealth.Value = maxHealth;
 
-        OnHealthValueChanged(getCurrentHealth, currentHealth.Value);
+        OnHealthValueChanged(currentHealth.Value, currentHealth.Value);
     }
 
     public override void OnNetworkDespawn()
@@ -37,14 +37,6 @@ public class PlayerHealthController : NetworkBehaviour
         currentHealth.OnValueChanged -= OnHealthValueChanged;
 
         base.OnNetworkDespawn();
-    }
-
-    private void Update()
-    {
-        if (!IsOwner) return;
-
-        if (Keyboard.current.hKey.wasPressedThisFrame)
-            RequestDamageServerRpc(10);
     }
 
     [ServerRpc]
