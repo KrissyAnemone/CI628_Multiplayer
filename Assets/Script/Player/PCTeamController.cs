@@ -102,8 +102,12 @@ public class PlayerTeamController : NetworkBehaviour
     {
         ulong clientId = rpcParams.Receive.SenderClientId;
 
-        Vector3 spawnPosition = transform.position;
-        Quaternion spawnRotation = transform.rotation;
+        Transform spawnPoint = TeamManager.Instance.GetDentistSpawnPoint(clientId);
+
+        if (spawnPoint == null) return;
+
+        Vector3 spawnPosition = spawnPoint.position;
+        Quaternion spawnRotation = spawnPoint.rotation;
 
         GameObject dentistInstance = Instantiate(prefabClass[classIndex]);
 

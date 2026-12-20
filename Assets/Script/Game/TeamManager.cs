@@ -9,6 +9,9 @@ public class TeamManager : NetworkBehaviour
 
     [SerializeField] private NetworkObject monsterPrefab;
 
+    [SerializeField] private Transform monsterSpawnPoint;
+    [SerializeField] private Transform[] dentistSpawnPoints;
+
     private Dictionary<ulong, PlayerTeamController> players = new Dictionary<ulong, PlayerTeamController>();
 
     private bool teamsAssigned;
@@ -138,12 +141,11 @@ public class TeamManager : NetworkBehaviour
     private void SpawnMonster(PlayerTeamController player)
     {
         if (!IsServer || monsterSpawned || monsterPrefab == null) return;
+        if (monsterSpawnPoint == null) return;
 
-        Vector3 spawnPosition = player.transform.position;
-        Quaternion spawnRotation = player.transform.rotation;
         ulong clientId = player.OwnerClientId;
 
-        NetworkObject monster = Instantiate(monsterPrefab, spawnPosition, spawnRotation);
+        NetworkObject monster = Instantiate(monsterPrefab, monsterSpawnPoint.position, monsterSpawnPoint.rotation);
 
         CombatTeamController combatTeam = monster.GetComponent<CombatTeamController>();
 
@@ -164,6 +166,22 @@ public class TeamManager : NetworkBehaviour
         Debug.Log("Monster spawned for client: " + clientId);
     }
 
+    public Transform GetDentistSpawnPoint(ulong clientId)
+    {
+        if (!IsServer) return null;
+
+        List<ulong> dentistClients = new List<ulong>(NetworkManager.ConnectedClientsIds);
+
+        dentistClients.Remove(monsterClientId);
+        dentistClients.Sort();
+
+        int index = dentistClients.IndexOf(clientId);
+
+        if (index < 0 || index >= dentistSpawnPoints.Length)
+            return null;
+
+        return dentistSpawnPoints[index];
+    }
 
     public void SpawnDentist(GameObject player)
     {
