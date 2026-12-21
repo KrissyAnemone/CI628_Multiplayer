@@ -4,11 +4,17 @@ using UnityEngine.InputSystem;
 
 public class ClientSpectatorMovement : NetworkBehaviour
 {
+    [SerializeField] private Camera myCam;
+    [SerializeField] private AudioListener myAudioListener;
+
     private InputAction moveAction;
     private InputAction lookAction;
 
     private void Awake()
     {
+        myCam.enabled = false;
+        myAudioListener.enabled = false;
+
         moveAction = new InputAction("Move", InputActionType.Value);
 
         moveAction.AddCompositeBinding("2DVector").With("Up", "<Keyboard>/w").With("Down", "<Keyboard>/s").With("Left", "<Keyboard>/a").With("Right", "<Keyboard>/d");
@@ -18,11 +24,10 @@ public class ClientSpectatorMovement : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
-        if (!IsOwner)
-        {
-            enabled = false;
-            return;
-        }
+        if (!IsOwner) return;
+
+        myCam.enabled = true;
+        myAudioListener.enabled = true;
 
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
@@ -33,8 +38,14 @@ public class ClientSpectatorMovement : NetworkBehaviour
 
     public override void OnNetworkDespawn()
     {
-        moveAction.Disable();
-        lookAction.Disable();
+        if (IsOwner)
+        {
+            myCam.enabled = false;
+            myAudioListener.enabled = false;
+
+            moveAction.Disable();
+            lookAction.Disable();
+        }
     }
 
     private void Update()

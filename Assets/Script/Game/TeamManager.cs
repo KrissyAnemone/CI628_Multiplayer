@@ -76,7 +76,7 @@ public class TeamManager : NetworkBehaviour
         if (teamsAssigned)
             player.playerTeam.Value = TeamType.Dentist;
 
-        Debug.Log("Registered player: " + clientId);
+        //Debug.Log("Registered player: " + clientId);
     }
 
     public void UnregisterPlayer(PlayerTeamController player)
@@ -110,7 +110,7 @@ public class TeamManager : NetworkBehaviour
 
         teamsAssigned = true;
 
-        Debug.Log("Monster selected: " + monsterClientId);
+        //Debug.Log("Monster selected: " + monsterClientId);
 
         SpawnMonster(selectedPlayer);
     }

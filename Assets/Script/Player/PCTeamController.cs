@@ -135,6 +135,6 @@ public class PlayerTeamController : NetworkBehaviour
 
         newDentist.SpawnAsPlayerObject(clientId);
 
-        Debug.Log("Dentist class " + classIndex + " spawned for client: " + clientId);
+        //Debug.Log("Dentist class " + classIndex + " spawned for client: " + clientId);
     }
 }

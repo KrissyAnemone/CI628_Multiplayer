@@ -77,7 +77,7 @@ public class PlayerHealthController : NetworkBehaviour
 
         Debug.Log("ded");
 
-        PlayerTeamController team = GetComponent<PlayerTeamController>();
+        CombatTeamController team = GetComponent<CombatTeamController>();
 
         if (team == null) return;
 
