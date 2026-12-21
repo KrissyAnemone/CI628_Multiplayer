@@ -907,9 +907,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ServerMovementController
   ShowTopMostFoldoutHeaderGroup: 1
-  moveSpeed: 2
+  moveSpeed: 5
   turnSpeed: 0.1
-  jumpHeight: 1
+  jumpHeight: 2
   gravity: -20
 --- !u!114 &7672992289157485995
 MonoBehaviour:

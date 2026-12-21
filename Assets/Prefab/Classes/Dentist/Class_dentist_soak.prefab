@@ -874,7 +874,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   moveSpeed: 2
   turnSpeed: 0.1
-  jumpHeight: 1
+  jumpHeight: 3
   gravity: -20
 --- !u!114 &3559017007585147646
 MonoBehaviour:
