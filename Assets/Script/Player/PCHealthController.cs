@@ -73,6 +73,22 @@ public class PlayerHealthController : NetworkBehaviour
 
     private void Die()
     {
-        Debug.Log("Player died!");
+        if (!IsServer) return;
+
+        Debug.Log("ded");
+
+        PlayerTeamController team = GetComponent<PlayerTeamController>();
+
+        if (team == null) return;
+
+        if (team.playerTeam.Value == TeamType.Dentist)
+        {
+            GameManager.Instance.DentistDied(OwnerClientId);
+            TeamManager.Instance.ReplaceDentistWithSpectator(this);
+        }
+        else if (team.playerTeam.Value == TeamType.Monster)
+        {
+            GameManager.Instance.MonsterDied();
+        }
     }
 }

@@ -8,6 +8,7 @@ public class TeamManager : NetworkBehaviour
     public static TeamManager Instance;
 
     [SerializeField] private NetworkObject monsterPrefab;
+    [SerializeField] private NetworkObject spectatorPrefab;
 
     [SerializeField] private Transform monsterSpawnPoint;
     [SerializeField] private Transform[] dentistSpawnPoints;
@@ -163,7 +164,7 @@ public class TeamManager : NetworkBehaviour
 
         monster.SpawnAsPlayerObject(clientId);
 
-        Debug.Log("Monster spawned for client: " + clientId);
+        //Debug.Log("Monster spawned for client: " + clientId);
     }
 
     public Transform GetDentistSpawnPoint(ulong clientId)
@@ -187,6 +188,29 @@ public class TeamManager : NetworkBehaviour
     {
         if (!IsServer) return;
 
-        Debug.Log("Dentist spawned for client: " + player);
+        //Debug.Log("Dentist spawned for client: " + player);
     }
+
+
+    public void ReplaceDentistWithSpectator(PlayerHealthController player)
+    {
+        if (!IsServer || player == null) return;
+        if (spectatorPrefab == null) return;
+
+        ulong clientId = player.OwnerClientId;
+
+        Vector3 spawnPosition = player.transform.position;
+        Quaternion spawnRotation = player.transform.rotation;
+
+        NetworkObject oldPlayer = player.NetworkObject;
+
+        oldPlayer.Despawn(true);
+
+        NetworkObject spectator = Instantiate(spectatorPrefab, spawnPosition, spawnRotation);
+
+        spectator.SpawnAsPlayerObject(clientId);
+
+        //Debug.Log("Spectator spawned for client: " + clientId);
+    }
+
 }

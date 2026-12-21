@@ -72,9 +72,15 @@ public class GameManager : NetworkBehaviour
         if (!IsServer || CurrentResult.Value != GameResult.Current)
             return;
 
-        deadDentists.Add(clientId);
+        if (!dentists.Contains(clientId))
+            return;
 
-        if (dentists.Count > 0 && deadDentists.Count >= dentists.Count)
+        if (!deadDentists.Add(clientId))
+            return;
+
+        Debug.Log("Dentists dead: " + deadDentists.Count + "/" + dentists.Count);
+
+        if (deadDentists.Count >= dentists.Count)
         {
             EndGame(GameResult.MonsterWin);
         }
