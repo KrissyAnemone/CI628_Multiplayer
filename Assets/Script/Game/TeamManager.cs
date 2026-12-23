@@ -105,7 +105,13 @@ public class TeamManager : NetworkBehaviour
 
         foreach (PlayerTeamController player in availablePlayers)
         {
-            player.playerTeam.Value = player == selectedPlayer? TeamType.Monster : TeamType.Dentist;
+            if (player == selectedPlayer)
+                player.playerTeam.Value = TeamType.Monster;
+            else
+            {
+                player.playerTeam.Value = TeamType.Dentist;
+                GameManager.Instance.RegisterDentist(player.OwnerClientId);
+            }
         }
 
         teamsAssigned = true;
@@ -183,14 +189,6 @@ public class TeamManager : NetworkBehaviour
 
         return dentistSpawnPoints[index];
     }
-
-    public void SpawnDentist(GameObject player)
-    {
-        if (!IsServer) return;
-
-        //Debug.Log("Dentist spawned for client: " + player);
-    }
-
 
     public void ReplaceDentistWithSpectator(PlayerHealthController player)
     {

@@ -75,8 +75,6 @@ public class PlayerHealthController : NetworkBehaviour
     {
         if (!IsServer) return;
 
-        Debug.Log("ded");
-
         CombatTeamController team = GetComponent<CombatTeamController>();
 
         if (team == null) return;
@@ -87,8 +85,6 @@ public class PlayerHealthController : NetworkBehaviour
             TeamManager.Instance.ReplaceDentistWithSpectator(this);
         }
         else if (team.playerTeam.Value == TeamType.Monster)
-        {
             GameManager.Instance.MonsterDied();
-        }
     }
 }
