@@ -40,7 +40,7 @@ public class PlayerHealthController : NetworkBehaviour
     }
 
     [ServerRpc]
-    private void RequestDamageServerRpc(int damage)
+    public void RequestDamageServerRpc(int damage)
     {
         TakeDamage(damage);
     }
@@ -63,12 +63,18 @@ public class PlayerHealthController : NetworkBehaviour
 
     public event Action<int, int> HealthChanged;
 
-    public void Heal(int amount)
+    [ServerRpc]
+    public void RequestHealServerRpc(int health)
+    {
+        Heal(health);
+    }
+
+    public void Heal(int health)
     {
         if (!IsServer) return;
         if (currentHealth.Value <= 0) return;
 
-        currentHealth.Value = Mathf.Min(maxHealth, currentHealth.Value + amount);
+        currentHealth.Value = Mathf.Min(maxHealth, currentHealth.Value + health);
     }
 
     private void Die()
