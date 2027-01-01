@@ -8,10 +8,6 @@
             <ui:Button text="Join" name="join-button"/>
             <ui:Button text="Ready" name="ready-button"/>
             <ui:Label text="Host or Join game" name="title-label"/>
-            <ui:VisualElement name="username-row" style="flex-grow: 1;">
-                <ui:TextField label="" placeholder-text="filler text" name="username-input"/>
-                <ui:Button text="Button" name="set-username"/>
-            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
